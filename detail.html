@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App — RFD-Store</title>
+  <meta name="description" content="Download free Android apps from RFD-Store.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://joshimohit047-web.github.io/detail.html">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="logo">R</span><a href="index.html">RFD-Store</a></div>
+      <nav class="nav-links"><a href="index.html">Apps</a><a href="about.html">About</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="detailRoot">
+    <p style="text-align:center;color:var(--muted);padding:40px 0">Loading…</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><b>RFD-Store</b> &nbsp;•&nbsp; Free Android app downloads</p>
+      <div style="margin-top:10px"><a href="index.html">Home</a> &nbsp;•&nbsp; <a href="about.html">About</a> &nbsp;•&nbsp; <a href="contact.html">Contact</a></div>
+    </div>
+  </footer>
+
+  <script>
+  "use strict";
+  function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m];});}
+  function icon(a){var ic=a.icon||a.name;return (ic+"").indexOf("http")===0?ic:("https://api.dicebear.com/7.x/shapes/svg?seed="+encodeURIComponent(ic));}
+  function slugify(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+
+  var params = new URLSearchParams(location.search);
+  var slug = params.get("slug") || "";
+  var name = params.get("name") || "";
+
+  fetch("data/apps.json")
+    .then(function(r){return r.json();})
+    .then(function(data){
+      var apps = data.apps || [];
+      var app = null;
+      for (var i=0;i<apps.length;i++){
+        if (apps[i].slug === slug || (name && apps[i].name===name) || apps[i].slug === slugify(name)){
+          app = apps[i]; break;
+        }
+      }
+      if (!app){ document.getElementById("detailRoot").innerHTML = '<div class="empty"><div class="big">😕</div><p>App not found.</p><p><a href="index.html">Back to apps</a></p></div>'; return; }
+      document.title = app.name + " — Download APK — RFD-Store";
+      var feats = "";
+      (app.features||[]).forEach(function(f){ feats += "<li>"+esc(f)+"</li>"; });
+
+      var dl = app.download || "";
+      document.getElementById("detailRoot").innerHTML =
+        '<section class="detail-head">' +
+          '<img class="app-icon" src="'+esc(icon(app))+'" alt="'+esc(app.name)+'" onerror="this.style.display=\'none\'">' +
+          '<div><h1>'+esc(app.name)+'</h1>' +
+          '<div class="meta">'+esc(app.developer||"Developer")+' &nbsp;•&nbsp; Updated '+esc(app.updated||"")+'</div>' +
+          '<div class="actions"><a class="btn btn-lg green" href="'+esc(dl)+'" download>Download APK</a></div>' +
+          '</div></section>' +
+        '<div class="info-grid">' +
+          '<div class="info-item"><div class="k">Version</div><div class="v">'+esc(app.version||"-")+'</div></div>' +
+          '<div class="info-item"><div class="k">Size</div><div class="v">'+esc(app.size||"-")+'</div></div>' +
+          '<div class="info-item"><div class="k">Android</div><div class="v">'+esc(app.android||"-")+'</div></div>' +
+          '<div class="info-item"><div class="k">Package</div><div class="v">'+esc(app.package||"-")+'</div></div>' +
+          '<div class="info-item"><div class="k">Category</div><div class="v">'+esc(app.category||"Apps")+'</div></div>' +
+          '<div class="info-item"><div class="k">Developer</div><div class="v">'+esc(app.developer||"Developer")+'</div></div>' +
+        '</div>' +
+        '<div class="desc-block"><h2>About this app</h2><p>'+esc(app.description||"")+'</p>' +
+        (feats?'<ul style="margin:10px 0 0 20px;color:#c3cbd8">'+feats+'</ul>':'') +
+        '</div>';
+    })
+    .catch(function(e){ document.getElementById("detailRoot").innerHTML = '<div class="empty"><div class="big">⚠️</div><p>Could not load apps.</p></div>'; });
+  </script>
+</body>
+</html>

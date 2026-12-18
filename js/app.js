@@ -24,7 +24,7 @@ function versionInfo(app) {
 function createCard(app) {
   const card = document.createElement("a");
   card.className = "card";
-  card.href = "detail/" + app.slug + ".html";
+  card.href = "detail.html?slug=" + encodeURIComponent(app.slug);
   const iconPath = (app.icon && app.icon.startsWith("http"))
     ? app.icon
     : (app.icon ? ic(app.icon) : ic(app.name));

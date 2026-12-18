@@ -46,10 +46,10 @@ for app in apps:
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
     f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for pg in ["", "about.html", "contact.html", "privacy.html"]:
+    for pg in ["", "about.html", "contact.html", "privacy.html", "detail.html"]:
         f.write(f"<url><loc>{domain}/{pg}</loc></url>\n")
     for app in apps:
-        f.write(f'<url><loc>{domain}/detail/{app["slug"]}.html</loc></url>\n')
+        f.write(f'<url><loc>{domain}/detail.html?slug={app["slug"]}</loc></url>\n')
     f.write('</urlset>\n')
 print("generated sitemap.xml")
 
