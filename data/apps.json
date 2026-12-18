@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "RFD-Store",
-    "domain": "https://joshimohit047-web.github.io"
+    "domain": "https:\/\/joshimohit047-web.github.io"
   },
   "apps": [
     {
@@ -12,7 +12,7 @@
       "version": "1.0.0",
       "size": "12 MB",
       "android": "5.0+",
-      "download": "#DOMAIN#/apps/example-app.apk",
+      "download": "#DOMAIN#\/apps\/example-app.apk",
       "package": "com.example.app",
       "updated": "2026-01-01",
       "icon": "example-app",
@@ -21,6 +21,20 @@
         "Replace with real feature 1",
         "Replace with real feature 2"
       ]
+    },
+    {
+      "slug": "fabhouse",
+      "name": "FABHOUSE",
+      "developer": "RFD-Store",
+      "category": "Entrainment",
+      "version": "1.0.7",
+      "size": "External",
+      "android": "5.0+",
+      "package": "com.rfd.fabhouse",
+      "updated": "2026-12-18",
+      "icon": "https:\/\/joshimohit047-web.github.io\/icons\/fabhouse.png",
+      "download": "https:\/\/t.me\/mohitjoshi8824",
+      "description": "Fabhouse Apk"
     }
   ]
 }
