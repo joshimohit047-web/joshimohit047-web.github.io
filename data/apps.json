@@ -1,0 +1,26 @@
+{
+  "site": {
+    "name": "RFD-Store",
+    "domain": "https://joshimohit047-web.github.io"
+  },
+  "apps": [
+    {
+      "slug": "example-app",
+      "name": "Example App",
+      "developer": "Reaves Engineering",
+      "category": "Tools",
+      "version": "1.0.0",
+      "size": "12 MB",
+      "android": "5.0+",
+      "download": "#DOMAIN#/apps/example-app.apk",
+      "package": "com.example.app",
+      "updated": "2026-01-01",
+      "icon": "example-app",
+      "description": "This is a sample entry. Replace this with real open-source Reaves Engineering apps that have explicit distribution permission.",
+      "features": [
+        "Replace with real feature 1",
+        "Replace with real feature 2"
+      ]
+    }
+  ]
+}
