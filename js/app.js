@@ -1,4 +1,4 @@
-// RFD-Store client logic
+// MoJo Store client logic
 "use strict";
 
 let APPLICATIONS = [];
@@ -96,9 +96,35 @@ function buildCounts() {
   if (countEl) countEl.textContent = total;
 }
 
+// Counter functions
+async function fetchVisitCount() {
+  try {
+    const res = await fetch("https://hits.sh/joshimohit047-web.github.io/visits.svg?label=Visits");
+    const svg = await res.text();
+    const m = svg.match(/aria-label="[^"]*?([0-9]+)/);
+    if (m) el("visitCount").textContent = m[1];
+  } catch (e) { console.warn("visit count fetch failed", e); }
+}
+
+async function fetchTotalDownloads() {
+  try {
+    const res = await fetch("https://abacus.jasoncameron.dev/get/mojostore/total-downloads");
+    if (res.ok) {
+      const data = await res.json();
+      el("downloadCount").textContent = data.value || 0;
+    } else {
+      // initialize
+      await fetch("https://abacus.jasoncameron.dev/hit/mojostore/total-downloads");
+      el("downloadCount").textContent = "1";
+    }
+  } catch (e) { console.warn("download count fetch failed", e); el("downloadCount").textContent = "—"; }
+}
+
 function initHome() {
   el("searchInput").addEventListener("input", renderGrid);
   el("searchBtn").addEventListener("click", renderGrid);
+  fetchVisitCount();
+  fetchTotalDownloads();
 }
 
 fetch("data/apps.json")
