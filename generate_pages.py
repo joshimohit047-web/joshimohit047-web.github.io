@@ -20,6 +20,23 @@ def icon(app):
         return ic
     return f"https://api.dicebear.com/7.x/shapes/svg?seed={html.escape(str(ic))}"
 
+redirect_tpl = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>##NAME## — MoJo Store</title>
+  <meta http-equiv="refresh" content="0; url=../detail.html?slug=##SLUG##">
+  <link rel="canonical" href="#DOMAIN#/app/##SLUG##.html">
+</head>
+<body>
+  <p style="font-family:sans-serif;text-align:center;padding-top:30vh">Redirecting to ##NAME##...</p>
+  <script>
+    window.location.replace("../detail.html?slug=##SLUG##");
+  </script>
+</body>
+</html>'''
+
 for app in apps:
     slug = app["slug"]
     feats = "".join(f"<li>{html.escape(x)}</li>" for x in app.get("features", []))
@@ -42,6 +59,12 @@ for app in apps:
         f.write(page)
     print("generated detail/" + slug + ".html")
 
+    # clean share URL: /app/<slug>.html → redirect to detail page
+    rpage = redirect_tpl.replace("##NAME##", html.escape(app["name"])).replace("##SLUG##", html.escape(slug)).replace("#DOMAIN#", domain)
+    with open(os.path.join(ROOT, "app", slug + ".html"), "w", encoding="utf-8") as f:
+        f.write(rpage)
+    print("generated app/" + slug + ".html")
+
 # sitemap.xml
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
@@ -50,6 +73,7 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(f"<url><loc>{domain}/{pg}</loc></url>\n")
     for app in apps:
         f.write(f'<url><loc>{domain}/detail.html?slug={app["slug"]}</loc></url>\n')
+        f.write(f'<url><loc>{domain}/app/{app["slug"]}.html</loc></url>\n')
     f.write('</urlset>\n')
 print("generated sitemap.xml")
 
