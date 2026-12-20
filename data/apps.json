@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "MoJo Store",
-    "domain": "https:\/\/joshimohit047-web.github.io"
+    "domain": "https:\/\/mojostore88.github.io\/mojostore88.github.io"
   },
   "apps": [
     {
@@ -20,6 +20,24 @@
       "features": [
         "Replace with real feature 1",
         "Replace with real feature 2"
+      ]
+    },
+    {
+      "slug": "faphouse-apk",
+      "name": "Faphouse Apk",
+      "developer": "Mohit Joshi",
+      "category": "Entertainment",
+      "version": "8.0",
+      "size": "External",
+      "android": "5.0+",
+      "package": "com.mojo.faphouseapk",
+      "updated": "2026-12-20",
+      "icon": "https:\/\/mojostore88.github.io\/mojostore88.github.io\/icons\/faphouse-apk.png",
+      "download": "https:\/\/t.me\/mohittech88",
+      "description": "🔥 FapHouse – Premium Adult Entertainment 🥵\r\n\r\n🎬 Explore FapHouse, an adult entertainment platform featuring premium video collections from creators and studios.\r\n\r\n✨ Features:\r\n• 🎥 Browse a wide range of adult videos\r\n• 🌟 Discover creator and studio collections\r\n• ▶️ Stream videos online\r\n• 💎 Purchase eligible clips using tokens\r\n• 📥 Download purchased videos where supported\r\n• 👑 Premium Unlocked • Pro MOD • Ultra VIP\r\n\r\n🔞 Adults only: 18+ or the applicable legal age in your region.",
+      "features": [
+        "Open source",
+        "Free"
       ]
     }
   ]
