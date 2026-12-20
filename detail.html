@@ -66,7 +66,10 @@
           '<img class="app-icon" src="'+esc(icon(app))+'" alt="'+esc(app.name)+'" onerror="this.style.display=\'none\'">' +
           '<div><h1>'+esc(app.name)+'</h1>' +
           '<div class="meta">'+esc(app.developer||"Developer")+' &nbsp;•&nbsp; Updated '+esc(app.updated||"")+'</div>' +
-          '<div class="actions"><a class="btn btn-lg green" id="dlBtn" href="'+esc(dl)+'" download>Download APK</a></div>' +
+          '<div class="actions"><a class="btn btn-lg green" id="dlBtn" href="'+esc(dl)+'" download>Download APK</a> ' +
+          '<button class="btn btn-lg blue" id="shareBtn" style="margin-left:8px">Share</button>' +
+          '<button class="btn btn-lg blue" id="copyBtn" style="margin-left:8px">Copy Link</button>' +
+          '</div>' +
           '</div></section>' +
         '<div class="info-grid">' +
           '<div class="info-item"><div class="k">Version</div><div class="v">'+esc(app.version||"-")+'</div></div>' +
@@ -85,6 +88,38 @@
         dlBtn.addEventListener("click", function() {
           trackDownload(app.slug);
         });
+      }
+
+      var shareUrl = window.location.origin + "/app/" + app.slug + ".html";
+      var shareBtn = document.getElementById("shareBtn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", function() {
+          if (navigator.share) {
+            navigator.share({ title: app.name, text: app.name + " — MoJo Store", url: shareUrl })
+              .catch(function() {});
+          } else {
+            try { navigator.clipboard.writeText(shareUrl); setStatusMsg("Link copied!"); }
+            catch(e) { prompt("Copy link:", shareUrl); }
+          }
+        });
+      }
+      var copyBtn = document.getElementById("copyBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function() {
+          try { navigator.clipboard.writeText(shareUrl); setStatusMsg("Link copied!"); }
+          catch(e) { prompt("Copy link:", shareUrl); }
+        });
+      }
+
+      function setStatusMsg(msg) {
+        var old = document.getElementById("statusMsg");
+        if (old) old.remove();
+        var s = document.createElement("div");
+        s.id = "statusMsg";
+        s.textContent = msg;
+        s.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2FB26B;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.3)";
+        document.body.appendChild(s);
+        setTimeout(function(){ s.remove(); }, 2000);
       }
     })
     .catch(function(e){ document.getElementById("detailRoot").innerHTML = '<div class="empty"><div class="big">⚠️</div><p>Could not load apps.</p></div>'; });

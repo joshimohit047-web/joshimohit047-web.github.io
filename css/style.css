@@ -74,6 +74,7 @@ header {
 .btn { display: inline-block; text-align: center; background: var(--accent); color: #fff !important; padding: 9px 0; border-radius: 9px; font-weight: 700; font-size: 14px; transition: background .15s; }
 .btn:hover { background: var(--accent2); text-decoration: none; }
 .btn.green { background: var(--green); }
+.btn.blue { background: var(--accent); }
 
 /* Section title */
 .sec-title { font-size: 20px; font-weight: 800; margin: 8px 0 16px; display: flex; align-items: center; gap: 8px; }
