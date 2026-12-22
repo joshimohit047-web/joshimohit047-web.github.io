@@ -66,17 +66,27 @@ for app in apps:
     print("generated app/" + slug + ".html")
 
 # sitemap.xml
-with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
-    f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
-    f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for pg in ["", "about.html", "contact.html", "privacy.html", "detail.html"]:
-        f.write(f"<url><loc>{domain}/{pg}</loc></url>\n")
-    for app in apps:
-        f.write(f'<url><loc>{domain}/detail.html?slug={app["slug"]}</loc></url>\n')
-        f.write(f'<url><loc>{domain}/app/{app["slug"]}.html</loc></url>\n')
-    f.write('</urlset>\n')
+import xml.etree.ElementTree as ET
+
+ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
+
+ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+urlset = ET.Element(ns + "urlset")
+
+for pg in ["", "about.html", "contact.html", "privacy.html"]:
+    url = ET.SubElement(urlset, ns + "url")
+    ET.SubElement(url, ns + "loc").text = domain + "/" + pg
+
+ET.ElementTree(urlset).write(
+    os.path.join(ROOT, "sitemap.xml"),
+    encoding="utf-8",
+    xml_declaration=True
+)
+
 print("generated sitemap.xml")
 
+# robots.txt
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
     f.write("User-agent: *\nAllow: /\n\nSitemap: " + domain + "/sitemap.xml\n")
+
 print("generated robots.txt")
