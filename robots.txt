@@ -1,4 +1,5 @@
+
 User-agent: *
 Allow: /
 
-Sitemap: https://joshimohit047-web.github.io/sitemap.xml
+Sitemap: https://mojostore88.github.io/sitemap.xml
